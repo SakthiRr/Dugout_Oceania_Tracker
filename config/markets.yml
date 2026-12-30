@@ -1,0 +1,20 @@
+markets:
+  - country_code: AU
+    country_name: Australia
+    currency: AUD
+    timezone_strategy: venue_local
+    research_targets:
+      - HOYTS
+      - Event Cinemas
+      - Village Cinemas
+  - country_code: NZ
+    country_name: New Zealand
+    currency: NZD
+    timezone_strategy: venue_local
+    research_targets:
+      - HOYTS
+      - Event Cinemas
+      - Reading Cinemas
+
+# Targets are not confirmed integrations. Update status only after testing
+# public showtime, pricing and seat-availability access.
