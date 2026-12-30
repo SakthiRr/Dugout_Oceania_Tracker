@@ -4,6 +4,7 @@
 - [ ] Verify public movie/showtime discovery for each target chain.
 - [ ] Identify venue identifiers, session identifiers and date parameters.
 - [ ] Determine access requirements, rate limits and geographic restrictions.
+- [ ] Obtain written authorization for any automated access not clearly permitted by the chain's terms.
 - [ ] Test whether seat maps expose individual seat states.
 - [ ] Determine whether ticket face-value prices are available before fees/taxes.
 - [ ] Record evidence and limitations per chain.
@@ -15,7 +16,7 @@
 - [ ] Raw response archival and capture metadata.
 
 ## Phase 2 - Seat and price collection
-- [ ] Seat-map adapters where permitted and technically accessible.
+- [ ] Seat-map adapters where permitted and technically accessible; do not treat public endpoint visibility as permission.
 - [ ] Explicit available / sold / blocked / unknown state handling.
 - [ ] Dynamic ticket-category and price mapping.
 - [ ] Capacity and price validation.
