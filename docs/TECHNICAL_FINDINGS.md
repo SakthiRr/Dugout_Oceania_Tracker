@@ -27,14 +27,18 @@ The documented routes and response semantics are recorded in [HOYTS validation p
 
 **Access + permission gate:** HOYTS' current [Australian Terms of Use](https://www.hoyts.com.au/terms-and-conditions) state that its Online Services are made available solely for access from places in Australia and to users located in, or ordinarily resident in, Australia. The user is operating this project from India, so do not manually access the AU booking flow or call its endpoints as a workaround. The terms also limit content use to personal, non-commercial use unless expressly authorized in writing. Do not run automated collection, archive/re-publish the data, or schedule a collector unless HOYTS confirms an authorized access route and the intended use in writing. The [NZ terms](https://www.hoyts.co.nz/terms-and-conditions) contain a separate NZ territorial restriction. No live probe has been run.
 
-## Village Cinemas Australia
-The reference project documents:
-- Public sessions search route with cinema/movie/date facets.
-- Public seat-map route requiring cinema and session identifiers.
-- Per-seat availability, status, seat type, area/category and physical position.
-- Session feed includes experience labels and live seats-available count.
+## Village Cinemas Australia - technical route documented; authorization gate
 
-No live Dugout validation has been run. Review official terms and authorization before automated integration.
+The independent reference adapter documents these unauthenticated GET routes (not queried by Dugout):
+- Sessions: `GET https://villagecinemas.com.au/api/algolia/sessions/hits` with optional repeated `f.c={cinemaId}`, `f.m={movieHoCode}`, and `f.d={YYYY-MM-DD}` facets. Cinema IDs are 3-digit Vista site codes; movie IDs are Vista `HO...` codes. Hits include local showtime, `seatsAvailable`, allocated-seating flag, experience label, cinema and movie metadata. Screen/auditorium label is not present in the documented feed.
+- Seat map: `GET https://villagecinemas.com.au/api/session/seat-map?clientClass=WWW&cinemaId={cinemaId}&sessionId={sessionId}`. Both IDs and `clientClass=WWW` are required according to the reference documentation. Seat cells include `available`, `status`, `seatType`, area/category and explicit `position.row` / `position.column`.
+- Documented seat-state interpretation: `available:true` is not sufficient alone; the reference requires `status:0` and a bookable seat type. `status:-1` with empty seat ID is a structural gap; carer and wheelchair seats need separate special handling. Preserve raw status and availability fields; do not equate every unavailable/held seat with a confirmed sale.
+- Documented experience labels include Standard, Gold Class, IMAX, Vmax, Vpremium and 4DX. Preserve raw label/code and normalize projection format separately from premium experience. Session feed does not expose a screen/auditorium label in the documented shape.
+- The independent project reports the adapter as implemented and live-checked by its author; that is not independent verification by Dugout.
+
+**Official terms review:** [Village Cinemas Terms and Conditions](https://villagecinemas.com.au/terms-and-conditions) clause 14.2 requires written permission for public republication/communication of website content and other listed reuse; clause 14.3 permits browser viewing and one copy/download for personal, non-commercial use. Clause 17.2 prohibits interfering with or disrupting the website or its servers/networks. The reviewed terms do not expressly grant permission for automated API collection or recurring archival. They do not show the same explicit Australia-only access restriction found in the HOYTS AU terms. Do not infer that an unauthenticated JSON route or personal-project status authorizes automated access. Before any API probe, scheduled collector, or retention/republication beyond a single personal copy, request written confirmation from Village. No Village endpoint has been called by Dugout.
+
+Official references: [terms](https://villagecinemas.com.au/terms-and-conditions), [FAQ](https://villagecinemas.com.au/faq), [contact](https://villagecinemas.com.au/contact-us).
 
 ## Reading Cinemas Australia / New Zealand
 The reference project documents:
@@ -70,4 +74,5 @@ The reference project documents public session and seat-map JSON routes with per
 2. After authorization, test one AU cinema, one selected movie/date, one session and one seat map only.
 3. Validate the returned seat states against the official booking UI, without checkout/payment.
 4. Validate ticket face value independently of fees/taxes.
-5. Research Village AU and Reading AU/NZ terms and authorized data routes before implementing those adapters.
+5. Village AU route shapes are documented as a technical lead, but no live Dugout request is permitted until written confirmation covers India-based access, low-rate read-only API requests, personal research, snapshot retention and any intended sharing.
+6. Research Reading AU/NZ terms and authorized data routes before implementing those adapters.
