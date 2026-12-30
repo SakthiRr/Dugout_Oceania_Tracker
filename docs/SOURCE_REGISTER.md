@@ -4,13 +4,13 @@ Research is based on public chain pages reviewed on 2026-12-31. A public session
 
 | Country | Chain | Showtime evidence | Seat-map evidence | Price evidence | Current status |
 |---|---|---|---|---|---|
-| AU | HOYTS | Official session-times page; public API documented by independent MIT seatfinder project | Seat-map endpoint and seat states documented by independent project; not independently re-tested by Dugout | Ticket selection follows seat selection; booking fee is separate | Strong candidate; validate endpoints and terms before integration |
+| AU | HOYTS | Official session-times page; public API routes documented by independent MIT seatfinder project | Seat-map route and seat states documented by independent project; not independently re-tested by Dugout | Ticket selection follows seat selection; booking fee is separate | **Permission gate:** current HOYTS terms limit content use to personal/non-commercial use unless authorized in writing. No automated probe until intended use is covered by permission/authorized channel |
 | AU | Event Cinemas | Official site has Times & Tickets and cinema/session listings | Official support confirms allocated seating and seat-map legend | Needs authorized live checkout test | Public web flow confirmed; automated extraction on hold - site terms prohibit scraping/data mining and commercial reuse |
-| AU | Village Cinemas | Official FAQ plus public JSON/API route documented by independent MIT seatfinder project | Public seat-map route and per-seat availability documented by independent project; not independently re-tested by Dugout | Booking fees and premium surcharges are separately described | Strong candidate; validate endpoints and terms before integration |
-| AU | Reading Cinemas | Official movie pages; public API documented by independent MIT seatfinder project | Seat-plan route and per-seat states documented by independent project; not independently re-tested by Dugout | Ticket types/seat-plan flow documented; face-value extraction still needs validation | Strong candidate; validate endpoints and terms before integration |
-| NZ | HOYTS | Official NZ session-times page | Booking guide describes seat selection; NZ-specific API/seat states untested | Official guide distinguishes NZ booking fees and session surcharges | Public web flow confirmed; API investigation pending |
+| AU | Village Cinemas | Official FAQ plus public JSON/API route documented by independent MIT seatfinder project | Public seat-map route and per-seat availability documented by independent project; not independently re-tested by Dugout | Booking fees and premium surcharges are separately described | Research candidate; verify terms and authorization before any automated integration |
+| AU | Reading Cinemas | Official movie pages; public API documented by independent MIT seatfinder project | Seat-plan route and per-seat states documented by independent project; not independently re-tested by Dugout | Ticket types/seat-plan flow documented; face-value extraction still needs validation | Research candidate; verify terms and authorization before any automated integration |
+| NZ | HOYTS | Official NZ session-times page | Booking guide describes seat selection; NZ-specific API/seat states untested | Official guide distinguishes NZ booking fees and session surcharges | Public web flow confirmed; API investigation pending and subject to NZ terms |
 | NZ | Event Cinemas | Research pending | Research pending | Research pending | Research pending |
-| NZ | Reading Cinemas | Official movie pages; same API family documents countryId=2 for NZ | Shared Vista-backed seat-plan flow is documented for AU; NZ live validation pending | Not yet tested | Strong candidate; validate NZ country config and endpoints |
+| NZ | Reading Cinemas | Official movie pages; same API family documents countryId=2 for NZ | Shared Vista-backed seat-plan flow is documented for AU; NZ live validation pending | Not yet tested | Research candidate; verify terms and authorization before any automated integration |
 
 ## External showtime API leads (not selected as core dependency)
 
@@ -20,8 +20,10 @@ Research is based on public chain pages reviewed on 2026-12-31. A public session
 ## Evidence links
 
 - HOYTS AU sessions: https://www.hoyts.com.au/session-times
+- HOYTS AU terms: https://www.hoyts.com.au/terms-and-conditions
 - HOYTS NZ sessions: https://www.hoyts.co.nz/session-times
 - HOYTS online booking steps: https://support.hoyts.com.au/hc/en-us/articles/217685347-How-to-Purchase-Tickets-Online
+- AusCinema seatfinder endpoint notes: https://github.com/miloli-git/auscinema-seatfinder/blob/main/docs/endpoints.md
 - Event Cinemas AU cinemas: https://www.eventcinemas.com.au/Cinemas
 - Event allocated seating: https://support.eventcinemas.com.au/support/solutions/articles/51000369864-what-is-allocated-seating-
 - Village Cinemas FAQ: https://villagecinemas.com.au/faq
@@ -34,9 +36,10 @@ Research is based on public chain pages reviewed on 2026-12-31. A public session
 ## Status definitions
 - Research pending: not yet tested.
 - Public web flow confirmed: official public pages expose relevant movie/session or booking steps.
-- API verified: a repeatable unauthenticated or documented public endpoint has been tested.
-- Seat map verified: a session seat map has been retrieved.
+- API verified: a repeatable authorized endpoint has been tested.
+- Seat map verified: a session seat map has been retrieved through an authorized channel.
 - Seat states verified: individual states have been validated against the live interface.
 - Price verified: ticket face-value price is available and distinguished from taxes/fees.
 - Integrated: automated collector passes repeatable tests.
+- Permission gate: technical route may be documented, but automated use is paused pending permission/authorized channel.
 - Blocked: access is unavailable or requires unsupported/private credentials; include evidence.
