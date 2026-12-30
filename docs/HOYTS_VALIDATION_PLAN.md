@@ -5,11 +5,11 @@ Research date: 2026-12-31
 
 ## Why the live test is paused
 
-HOYTS' current Terms of Use say Online Services content may be used only for personal, non-commercial use unless expressly authorised in writing by HOYTS or its affiliates. The terms also reserve the right to deny access for conduct considered a breach. A publicly reachable endpoint and a third-party reverse-engineered adapter do not override those terms.
+HOYTS' current Australian Terms of Use state that its Online Services are made available solely for access from places in Australia and to users located in, or ordinarily resident in, Australia. The user is operating this project from India, so the AU booking flow must not be manually accessed or queried as a workaround. The terms also permit content use only for personal, non-commercial use unless expressly authorised in writing by HOYTS or its affiliates. The New Zealand site has a separate territorial restriction for users in New Zealand. A publicly reachable endpoint and a third-party reverse-engineered adapter do not override these terms.
 
 Official terms: https://www.hoyts.com.au/terms-and-conditions
 
-Before Dugout runs automated requests or stores/re-publishes HOYTS session/seat data, obtain written permission or confirmation of an authorized data channel that covers the intended use. Do not assume that a public GitHub repository, low request rate, no-login endpoint, or read-only access grants that permission.
+Before any manual booking-page validation, automated request, or storage/re-publication of HOYTS session/seat data, obtain written confirmation that HOYTS authorizes access from India and covers the intended personal research use and data retention. Do not assume that a public GitHub repository, low request rate, no-login endpoint, read-only access, or VPN/proxy grants that permission.
 
 ## Technical reference (not yet independently validated by Dugout)
 
@@ -25,7 +25,9 @@ Reference endpoint notes: https://github.com/miloli-git/auscinema-seatfinder/blo
 
 These undocumented routes can change. They must not be treated as stable APIs or queried until the permission gate is cleared.
 
-## Planned single-session test after authorization
+## Planned single-session test after written authorization
+
+This test is not to be attempted from India unless HOYTS first confirms in writing that this access is permitted.
 
 1. Fetch the AU cinema catalogue once.
 2. Select one cinema and one user-selected movie/date.
@@ -57,4 +59,4 @@ A seat map is a point-in-time availability view, not a ticket-sales ledger. It c
 
 ## Release gate
 
-A live GitHub Actions probe may be added only after the project has documented permission or an authorized channel covering automated access and intended data use. Until then, HOYTS remains a research-only candidate and no HOYTS endpoint is called by Dugout workflows.
+A live GitHub Actions probe or manual booking-page validation may be attempted only after HOYTS confirms in writing that access from India is permitted and that the intended personal research, collection and retention are covered. Until then, HOYTS remains a research-only technical reference and no HOYTS website or endpoint is accessed by Dugout workflows.
