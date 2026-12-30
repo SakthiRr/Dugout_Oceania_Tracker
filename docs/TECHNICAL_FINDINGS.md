@@ -25,7 +25,7 @@ The documented AU bases are:
 
 The documented routes and response semantics are recorded in [HOYTS validation plan](HOYTS_VALIDATION_PLAN.md). These are undocumented third-party-researched routes and have not been independently tested by Dugout.
 
-**Permission gate:** HOYTS' current [Terms of Use](https://www.hoyts.com.au/terms-and-conditions) state that Online Services content may be used for personal, non-commercial use unless expressly authorized in writing. Do not run automated collection, archive/re-publish the data, or schedule a collector until written permission or an authorized channel covers the intended use. The endpoint being publicly reachable does not override the terms. No live probe has been run.
+**Access + permission gate:** HOYTS' current [Australian Terms of Use](https://www.hoyts.com.au/terms-and-conditions) state that its Online Services are made available solely for access from places in Australia and to users located in, or ordinarily resident in, Australia. The user is operating this project from India, so do not manually access the AU booking flow or call its endpoints as a workaround. The terms also limit content use to personal, non-commercial use unless expressly authorized in writing. Do not run automated collection, archive/re-publish the data, or schedule a collector unless HOYTS confirms an authorized access route and the intended use in writing. The [NZ terms](https://www.hoyts.co.nz/terms-and-conditions) contain a separate NZ territorial restriction. No live probe has been run.
 
 ## Village Cinemas Australia
 The reference project documents:
@@ -66,7 +66,7 @@ The reference project documents public session and seat-map JSON routes with per
 8. Seat maps and available-seat counts are not proof of historical tickets sold. Snapshot deltas are estimates only unless a source exposes confirmed sold counts.
 
 ## Next sequence
-1. Clear the HOYTS permission gate before any live automated probe.
+1. Obtain written confirmation from HOYTS that the user may access the relevant AU/NZ online services from India and that the proposed personal research/data retention is permitted.
 2. After authorization, test one AU cinema, one selected movie/date, one session and one seat map only.
 3. Validate the returned seat states against the official booking UI, without checkout/payment.
 4. Validate ticket face value independently of fees/taxes.
